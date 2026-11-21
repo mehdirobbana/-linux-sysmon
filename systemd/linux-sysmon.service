@@ -1,0 +1,80 @@
+# ==============================================================================
+# systemd Unit: linux-sysmon.service
+# Production system service daemon definition with Linux security hardening.
+# ==============================================================================
+# Installation:
+#   sudo cp systemd/linux-sysmon.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now linux-sysmon
+# Logs:
+#   journalctl -u linux-sysmon -f
+# ==============================================================================
+
+[Unit]
+Description=Linux System Resource Monitor & Telemetry Daemon
+Documentation=https://github.com/your-username/linux-system-monitor
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=sysmon
+Group=sysmon
+WorkingDirectory=/var/log/linux-sysmon
+ExecStart=/usr/local/bin/python3 -m linux_sysmon monitor --stream-json
+
+# Process Lifecycle & Resilience
+Restart=on-failure
+RestartSec=5s
+KillMode=mixed
+TimeoutStopSec=10s
+
+# Environment Configuration
+Environment="PYTHONUNBUFFERED=1"
+Environment="SYSMON_INTERVAL=5.0"
+Environment="SYSMON_ALERT_LOG=/var/log/linux-sysmon/alerts.log"
+
+# Standard Output & Journaling
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=linux-sysmon
+
+# ------------------------------------------------------------------------------
+# Linux Security Hardening (Defense-in-Depth for Production Daemons)
+# ------------------------------------------------------------------------------
+# Prevent privilege escalation via setuid/setgid binaries
+NoNewPrivileges=true
+
+# Mount filesystem read-only for this process (/usr, /boot, /etc)
+ProtectSystem=strict
+
+# Deny access to user home directories (/home, /root)
+ProtectHome=true
+
+# Provide an isolated, private /tmp and /var/tmp namespace
+PrivateTmp=true
+
+# Restrict raw block and character device access
+PrivateDevices=true
+
+# Prevent unauthorized modification of sysctl kernel variables
+ProtectKernelTunables=true
+
+# Prevent loading or unloading Linux kernel modules
+ProtectKernelModules=true
+
+# Prevent modification of Linux cgroups
+ProtectControlGroups=true
+
+# Restrict memory allocations from creating writable and executable memory
+MemoryDenyWriteExecute=true
+
+# Restrict process from grabbing real-time scheduling priority
+RestrictRealtime=true
+
+# Allow read access to /proc and write access to /var/log/linux-sysmon
+ReadWritePaths=/var/log/linux-sysmon
+ReadOnlyPaths=/proc /sys /etc
+
+[Install]
+WantedBy=multi-user.target

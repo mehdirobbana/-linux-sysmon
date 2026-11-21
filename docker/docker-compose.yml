@@ -1,0 +1,42 @@
+services:
+  linux-sysmon:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: linux-sysmon
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    # Mount host /proc and /sys read-only to monitor the host node from inside the container
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - sysmon-reports:/reports:rw
+    environment:
+      - HOST_PROC=/host/proc
+      - HOST_SYS=/host/sys
+      - SYSMON_INTERVAL=5.0
+      - SYSMON_CPU_WARN=80.0
+      - SYSMON_CPU_CRIT=92.0
+      - SYSMON_MEM_WARN=85.0
+      - SYSMON_MEM_CRIT=95.0
+    command: ["monitor", "--stream-json"]
+    # Production resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+        reservations:
+          cpus: "0.05"
+          memory: 32M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  sysmon-reports:
+    driver: local

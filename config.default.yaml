@@ -1,0 +1,50 @@
+# ==============================================================================
+# Linux System Monitor (linux-sysmon) - Configuration File
+# ==============================================================================
+# Values can be overridden via environment variables (e.g. SYSMON_CPU_WARN=80.0)
+
+# Resource Thresholds for Alert Triggers
+thresholds:
+  # CPU utilization percentage (0.0 - 100.0)
+  cpu_warn_pct: 75.0
+  cpu_crit_pct: 90.0
+
+  # RAM utilization percentage (0.0 - 100.0)
+  mem_warn_pct: 80.0
+  mem_crit_pct: 90.0
+
+  # Storage utilization percentage across monitored filesystems (0.0 - 100.0)
+  disk_warn_pct: 80.0
+  disk_crit_pct: 90.0
+
+  # 1-minute load average multiplier relative to total CPU cores
+  # Example on an 8-core machine: warn at 8 * 1.5 = 12.0 load, crit at 8 * 3.0 = 24.0
+  load_warn_multiplier: 1.5
+  load_crit_multiplier: 3.0
+
+# Monitoring Daemon Configuration
+monitor:
+  # Sampling window interval in seconds for continuous monitoring
+  interval_seconds: 3.0
+
+  # Number of top resident memory (RSS) processes to display
+  top_processes_count: 5
+
+  # List of filesystem mount paths to inspect for space and inode exhaustion
+  disk_mounts:
+    - "/"
+
+  # Base virtual filesystem paths (overridden by HOST_PROC / HOST_SYS inside containers)
+  proc_path: "/proc"
+  sys_path: "/sys"
+
+# Alert Routing and Notification Sinks
+alerts:
+  enabled: true
+  min_severity: "WARNING"  # Options: INFO, WARNING, CRITICAL
+
+  # Local audit log path for JSON alert history (set null to disable)
+  log_file: "alerts.log"
+
+  # Optional HTTP Webhook URL (Slack, Discord, Microsoft Teams, or custom webhook)
+  webhook_url: null
