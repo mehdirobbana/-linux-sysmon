@@ -50,11 +50,7 @@ class MemoryCollector(BaseCollector):
         buffers = info.get("Buffers", 0)
         cached = info.get("Cached", 0) + info.get("SReclaimable", 0)
 
-        if "MemAvailable" in info:
-            available = info["MemAvailable"]
-        else:
-            # Fallback estimation for pre-3.14 kernels
-            available = free + buffers + cached
+        available = info["MemAvailable"] if "MemAvailable" in info else free + buffers + cached
 
         used = max(0, total - available)
         used_pct = round((used / total * 100.0), 2) if total > 0 else 0.0

@@ -47,20 +47,14 @@ class DiskCollector(BaseCollector):
                 free_bytes = st.f_bfree * st.f_frsize
                 avail_bytes = st.f_bavail * st.f_frsize
                 used_bytes = max(0, total_bytes - free_bytes)
-                used_pct = (
-                    round((used_bytes / total_bytes * 100.0), 2)
-                    if total_bytes > 0
-                    else 0.0
-                )
+                used_pct = round((used_bytes / total_bytes * 100.0), 2) if total_bytes > 0 else 0.0
 
                 # Inodes (critical for Linux / DevOps)
                 inodes_total = st.f_files
                 inodes_free = st.f_ffree
                 inodes_used = max(0, inodes_total - inodes_free)
                 inodes_pct = (
-                    round((inodes_used / inodes_total * 100.0), 2)
-                    if inodes_total > 0
-                    else 0.0
+                    round((inodes_used / inodes_total * 100.0), 2) if inodes_total > 0 else 0.0
                 )
 
                 return {
@@ -84,9 +78,7 @@ class DiskCollector(BaseCollector):
         try:
             target = path if os.path.exists(path) else "/"
             usage = shutil.disk_usage(target)
-            used_pct = (
-                round((usage.used / usage.total * 100.0), 2) if usage.total > 0 else 0.0
-            )
+            used_pct = round((usage.used / usage.total * 100.0), 2) if usage.total > 0 else 0.0
             return {
                 "mount": path,
                 "total_bytes": usage.total,

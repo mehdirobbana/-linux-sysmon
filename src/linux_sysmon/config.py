@@ -82,7 +82,7 @@ class AppConfig:
             return
 
         try:
-            with open(path, "r", encoding="utf-8") as f:
+            with open(path, encoding="utf-8") as f:
                 data: dict[str, Any] = yaml.safe_load(f) or {}
 
             if "thresholds" in data and isinstance(data["thresholds"], dict):

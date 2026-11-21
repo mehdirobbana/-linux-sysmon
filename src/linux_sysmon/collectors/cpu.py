@@ -34,9 +34,7 @@ class CpuJiffies:
 
     @property
     def busy_time(self) -> int:
-        return (
-            self.user + self.nice + self.system + self.irq + self.softirq + self.steal
-        )
+        return self.user + self.nice + self.system + self.irq + self.softirq + self.steal
 
     @property
     def total_time(self) -> int:
@@ -56,9 +54,7 @@ class CpuCollector(BaseCollector):
         """Count CPU cores from /proc/cpuinfo or os.cpu_count()."""
         content = self.read_proc_file("cpuinfo")
         if content:
-            processors = [
-                line for line in content.splitlines() if line.startswith("processor")
-            ]
+            processors = [line for line in content.splitlines() if line.startswith("processor")]
             if processors:
                 return len(processors)
         return os.cpu_count() or 1
@@ -112,9 +108,7 @@ class CpuCollector(BaseCollector):
                     load5 = float(parts[1])
                     load15 = float(parts[2])
                     procs = (
-                        parts[3].split("/")
-                        if len(parts) > 3 and "/" in parts[3]
-                        else ["0", "0"]
+                        parts[3].split("/") if len(parts) > 3 and "/" in parts[3] else ["0", "0"]
                     )
                     return {
                         "load_1m": load1,
@@ -172,21 +166,11 @@ class CpuCollector(BaseCollector):
 
         # Breakdown of CPU time states
         breakdown = {
-            "user_pct": round(
-                100.0 * curr_overall.user / max(1, curr_overall.total_time), 2
-            ),
-            "system_pct": round(
-                100.0 * curr_overall.system / max(1, curr_overall.total_time), 2
-            ),
-            "idle_pct": round(
-                100.0 * curr_overall.idle / max(1, curr_overall.total_time), 2
-            ),
-            "iowait_pct": round(
-                100.0 * curr_overall.iowait / max(1, curr_overall.total_time), 2
-            ),
-            "steal_pct": round(
-                100.0 * curr_overall.steal / max(1, curr_overall.total_time), 2
-            ),
+            "user_pct": round(100.0 * curr_overall.user / max(1, curr_overall.total_time), 2),
+            "system_pct": round(100.0 * curr_overall.system / max(1, curr_overall.total_time), 2),
+            "idle_pct": round(100.0 * curr_overall.idle / max(1, curr_overall.total_time), 2),
+            "iowait_pct": round(100.0 * curr_overall.iowait / max(1, curr_overall.total_time), 2),
+            "steal_pct": round(100.0 * curr_overall.steal / max(1, curr_overall.total_time), 2),
         }
 
         return {
@@ -203,8 +187,7 @@ class CpuCollector(BaseCollector):
             "usage_pct": 24.5,
             "core_count": self._core_count,
             "per_core": {
-                f"cpu{i}": round(20.0 + (i * 3.5) % 30, 2)
-                for i in range(self._core_count)
+                f"cpu{i}": round(20.0 + (i * 3.5) % 30, 2) for i in range(self._core_count)
             },
             "breakdown": {
                 "user_pct": 14.2,

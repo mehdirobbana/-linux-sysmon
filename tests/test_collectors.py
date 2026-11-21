@@ -47,9 +47,7 @@ class TestCollectors(unittest.TestCase):
     def test_cpu_jiffies_delta_calculation(self) -> None:
         collector = CpuCollector(proc_path=str(self.mock_proc))
         j1 = CpuJiffies(user=100, nice=0, system=50, idle=800, iowait=50, timestamp=1.0)
-        j2 = CpuJiffies(
-            user=200, nice=0, system=100, idle=1500, iowait=100, timestamp=2.0
-        )
+        j2 = CpuJiffies(user=200, nice=0, system=100, idle=1500, iowait=100, timestamp=2.0)
 
         # delta active = (100 - 0) + (50) = 150
         # delta idle = (700) + (50) = 750

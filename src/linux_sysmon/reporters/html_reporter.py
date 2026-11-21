@@ -52,9 +52,7 @@ class HtmlReporter:
         rows_fs = ""
         for fs in disk.get("filesystems", []):
             pct = fs.get("used_pct", 0)
-            color_class = (
-                "bar-crit" if pct >= 90 else ("bar-warn" if pct >= 80 else "bar-ok")
-            )
+            color_class = "bar-crit" if pct >= 90 else ("bar-warn" if pct >= 80 else "bar-ok")
             rows_fs += f"""
             <tr>
                 <td><strong>{fs.get("mount", "/")}</strong></td>
@@ -83,9 +81,7 @@ class HtmlReporter:
         rows_alerts = ""
         if alerts:
             for a in alerts:
-                sev_cls = (
-                    "alert-crit" if a.severity == Severity.CRITICAL else "alert-warn"
-                )
+                sev_cls = "alert-crit" if a.severity == Severity.CRITICAL else "alert-warn"
                 rows_alerts += f"""
                 <tr class="{sev_cls}">
                     <td><strong>{a.severity.value}</strong></td>
@@ -104,14 +100,10 @@ class HtmlReporter:
         cpu_usage = cpu.get("usage_pct", 0)
         mem_usage = mem.get("used_pct", 0)
         cpu_bar_class = (
-            "bar-crit"
-            if cpu_usage >= 90
-            else ("bar-warn" if cpu_usage >= 75 else "bar-ok")
+            "bar-crit" if cpu_usage >= 90 else ("bar-warn" if cpu_usage >= 75 else "bar-ok")
         )
         mem_bar_class = (
-            "bar-crit"
-            if mem_usage >= 90
-            else ("bar-warn" if mem_usage >= 80 else "bar-ok")
+            "bar-crit" if mem_usage >= 90 else ("bar-warn" if mem_usage >= 80 else "bar-ok")
         )
 
         load = cpu.get("load_averages", {})

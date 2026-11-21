@@ -61,9 +61,7 @@ class TerminalReporter:
                 "red",
             ),
         }
-        badge, border_color = health_styles.get(
-            overall_health, ("[white]UNKNOWN[/white]", "white")
-        )
+        badge, border_color = health_styles.get(overall_health, ("[white]UNKNOWN[/white]", "white"))
 
         host = snapshot["host"]
         header_text = (
@@ -85,9 +83,7 @@ class TerminalReporter:
         # CPU row
         cpu = snapshot["cpu"]
         cpu_usage = cpu.get("usage_pct", 0.0)
-        cpu_color = (
-            "red" if cpu_usage >= 90 else ("yellow" if cpu_usage >= 75 else "green")
-        )
+        cpu_color = "red" if cpu_usage >= 90 else ("yellow" if cpu_usage >= 75 else "green")
         cpu_bar = self._make_progress_bar(cpu_usage)
         load = cpu.get("load_averages", {})
         load_str = f"1m: {load.get('load_1m', 0):.2f} | 5m: {load.get('load_5m', 0):.2f} | 15m: {load.get('load_15m', 0):.2f}"
@@ -103,9 +99,7 @@ class TerminalReporter:
         # Memory row
         mem = snapshot["memory"]
         mem_usage = mem.get("used_pct", 0.0)
-        mem_color = (
-            "red" if mem_usage >= 90 else ("yellow" if mem_usage >= 80 else "green")
-        )
+        mem_color = "red" if mem_usage >= 90 else ("yellow" if mem_usage >= 80 else "green")
         mem_bar = self._make_progress_bar(mem_usage)
         mem_details = f"Used: {mem.get('used_human', '')} / {mem.get('total_human', '')} (Avail: {mem.get('available_human', '')})"
         swap = mem.get("swap", {})
@@ -122,9 +116,7 @@ class TerminalReporter:
 
         # Disks Table
         disk = snapshot["disk"]
-        disk_table = Table(
-            title="Storage Filesystems & Inodes", box=box.ROUNDED, expand=True
-        )
+        disk_table = Table(title="Storage Filesystems & Inodes", box=box.ROUNDED, expand=True)
         disk_table.add_column("Mount", style="bold yellow")
         disk_table.add_column("Used / Total Space", justify="left")
         disk_table.add_column("Space Utilization", justify="center")
@@ -213,17 +205,13 @@ class TerminalReporter:
         """Clean ANSI / ASCII fallback if Rich is not installed."""
         host = snapshot["host"]
         print("=" * 80)
-        print(
-            f"LINUX SYSTEM MONITOR v1.0.0 | Host: {host['hostname']} | OS: {host['os']}"
-        )
+        print(f"LINUX SYSTEM MONITOR v1.0.0 | Host: {host['hostname']} | OS: {host['os']}")
         print(f"Uptime: {host['uptime']} | Status: {overall_health.value}")
         print("=" * 80)
 
         cpu = snapshot["cpu"]
         mem = snapshot["memory"]
-        print(
-            f"CPU Usage:    {cpu.get('usage_pct', 0):.1f}% (Cores: {cpu.get('core_count', 1)})"
-        )
+        print(f"CPU Usage:    {cpu.get('usage_pct', 0):.1f}% (Cores: {cpu.get('core_count', 1)})")
         print(
             f"Memory (RAM): {mem.get('used_pct', 0):.1f}% ({mem.get('used_human', '')} / {mem.get('total_human', '')})"
         )
@@ -236,9 +224,7 @@ class TerminalReporter:
 
         print("\nTop Processes:")
         for p in snapshot.get("processes", {}).get("top_memory", [])[:5]:
-            print(
-                f"  PID {p['pid']} [{p['name']}] RSS: {p['rss_human']} User: {p['user']}"
-            )
+            print(f"  PID {p['pid']} [{p['name']}] RSS: {p['rss_human']} User: {p['user']}")
 
         if alerts:
             print("\nACTIVE ALERTS:")

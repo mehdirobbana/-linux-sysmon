@@ -32,11 +32,7 @@ class TestAlertEngine(unittest.TestCase):
                 "load_averages": {"load_1m": 1.2},
             },
             "memory": {"used_pct": 50.0},
-            "disk": {
-                "filesystems": [
-                    {"mount": "/", "used_pct": 60.0, "inodes_used_pct": 20.0}
-                ]
-            },
+            "disk": {"filesystems": [{"mount": "/", "used_pct": 60.0, "inodes_used_pct": 20.0}]},
         }
         alerts = self.engine.evaluate(snapshot)
         self.assertEqual(len(alerts), 0)
@@ -88,10 +84,7 @@ class TestAlertEngine(unittest.TestCase):
         }
         alerts = self.engine.evaluate(snap)
         self.assertTrue(
-            any(
-                a.subsystem == "memory" and a.severity == Severity.CRITICAL
-                for a in alerts
-            )
+            any(a.subsystem == "memory" and a.severity == Severity.CRITICAL for a in alerts)
         )
         self.assertEqual(self.engine.get_overall_health(alerts), Severity.CRITICAL)
 
@@ -116,9 +109,7 @@ class TestAlertEngine(unittest.TestCase):
         }
         alerts = self.engine.evaluate(snap)
         self.assertTrue(
-            any(
-                "Inodes" in a.metric and a.severity == Severity.CRITICAL for a in alerts
-            )
+            any("Inodes" in a.metric and a.severity == Severity.CRITICAL for a in alerts)
         )
 
 

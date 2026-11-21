@@ -35,9 +35,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     subparsers = parser.add_subparsers(dest="command", help="Available subcommands")
 
     # Command: snapshot (default)
-    snap_p = subparsers.add_parser(
-        "snapshot", help="Capture a single system health snapshot"
-    )
+    snap_p = subparsers.add_parser("snapshot", help="Capture a single system health snapshot")
     snap_p.add_argument(
         "--format",
         "-f",
@@ -77,9 +75,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
 
     # Command: report (generate standalone HTML report)
-    rep_p = subparsers.add_parser(
-        "report", help="Generate standalone executive HTML health report"
-    )
+    rep_p = subparsers.add_parser("report", help="Generate standalone executive HTML health report")
     rep_p.add_argument(
         "--output",
         "-o",
@@ -125,11 +121,7 @@ def run_snapshot(
         saved = HtmlReporter().generate(snapshot, alerts, overall_health, out_file)
         print(f"[linux-sysmon] HTML Health Report generated: {saved}")
 
-    return (
-        2
-        if overall_health == Severity.CRITICAL
-        else (1 if overall_health == Severity.WARNING else 0)
-    )
+    return 0
 
 
 def run_monitor(

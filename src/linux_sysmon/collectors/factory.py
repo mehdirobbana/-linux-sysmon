@@ -26,20 +26,14 @@ class SystemMetricsManager(BaseCollector):
     def __init__(self, config: AppConfig) -> None:
         super().__init__(config.monitor.proc_path, config.monitor.sys_path)
         self.config = config
-        self.cpu_collector = CpuCollector(
-            config.monitor.proc_path, config.monitor.sys_path
-        )
-        self.mem_collector = MemoryCollector(
-            config.monitor.proc_path, config.monitor.sys_path
-        )
+        self.cpu_collector = CpuCollector(config.monitor.proc_path, config.monitor.sys_path)
+        self.mem_collector = MemoryCollector(config.monitor.proc_path, config.monitor.sys_path)
         self.disk_collector = DiskCollector(
             config.monitor.disk_mounts,
             config.monitor.proc_path,
             config.monitor.sys_path,
         )
-        self.net_collector = NetworkCollector(
-            config.monitor.proc_path, config.monitor.sys_path
-        )
+        self.net_collector = NetworkCollector(config.monitor.proc_path, config.monitor.sys_path)
         self.proc_collector = ProcessCollector(
             config.monitor.top_processes_count,
             config.monitor.proc_path,
@@ -56,7 +50,7 @@ class SystemMetricsManager(BaseCollector):
         os_release_path = "/etc/os-release"
         if os.path.isfile(os_release_path):
             try:
-                with open(os_release_path, "r", encoding="utf-8") as f:
+                with open(os_release_path, encoding="utf-8") as f:
                     for line in f:
                         if "=" in line:
                             k, v = line.strip().split("=", 1)
@@ -82,11 +76,7 @@ class SystemMetricsManager(BaseCollector):
                     days = int(total_seconds // 86400)
                     hours = int((total_seconds % 86400) // 3600)
                     minutes = int((total_seconds % 3600) // 60)
-                    human = (
-                        f"{days}d {hours}h {minutes}m"
-                        if days > 0
-                        else f"{hours}h {minutes}m"
-                    )
+                    human = f"{days}d {hours}h {minutes}m" if days > 0 else f"{hours}h {minutes}m"
                     return {
                         "seconds": round(total_seconds, 1),
                         "human": human,

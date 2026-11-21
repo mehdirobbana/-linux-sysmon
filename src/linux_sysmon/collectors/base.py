@@ -25,7 +25,7 @@ class BaseCollector(ABC):
         """Safely read a file from the proc path, handling process churn and permissions."""
         target = self.proc_path / relative_path
         try:
-            with open(target, "r", encoding="utf-8", errors="ignore") as f:
+            with open(target, encoding="utf-8", errors="ignore") as f:
                 return f.read()
         except (FileNotFoundError, ProcessLookupError, PermissionError, OSError):
             return None

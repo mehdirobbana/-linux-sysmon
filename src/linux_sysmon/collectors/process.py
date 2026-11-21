@@ -130,9 +130,7 @@ class ProcessCollector(BaseCollector):
             return self._simulate_processes()
 
         # Sort top processes by Resident Set Size (RSS memory)
-        by_memory = sorted(procs, key=lambda p: p.rss_bytes, reverse=True)[
-            : self.top_count
-        ]
+        by_memory = sorted(procs, key=lambda p: p.rss_bytes, reverse=True)[: self.top_count]
 
         return {
             "total_count": len(procs),
