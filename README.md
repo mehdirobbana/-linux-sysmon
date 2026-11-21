@@ -298,6 +298,4 @@ ruff check .
 
 ---
 
-## Author
 
-Created as a foundational Cloud & DevOps engineering portfolio project.
